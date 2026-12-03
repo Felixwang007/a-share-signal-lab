@@ -320,3 +320,31 @@ Main-board only (no ChiNext/STAR/BSE), ST and delisting names dropped, adjusted 
 no transaction costs, no T+1 fill modelling, overlapping forward windows (so no t-stats are
 quoted — the sample is large, not independent), and the window drifts positive
 (baseline next-day +0.07%, fwd5 +0.36%). This is a measurement of what happened, not advice.
+
+## Adjacent-window return autocorrelation (2026-12-03)
+
+Does "the stocks that fell hardest over the last six sessions" predict "the stocks that
+rise most over the next six"? Measured on every adjacent pair of 6-session windows in
+2026-01-05..2026-12-03 (566 names with >=300 bars, 222 sessions, 210 windows):
+
+| first window | windows | mean rank autocorrelation |
+|---|---|---|
+| drop <= -4% | 8 | **-0.263** |
+| -4% .. +2% | 172 | -0.007 |
+| rise >= +2% | 30 | -0.002 |
+| all | 210 | **-0.016** (median -0.005, min -0.707, max +0.511) |
+
+Only 8 of 210 windows (3.8%) read <= -0.40, and all of them are crash/rebound episodes.
+The 11-13 -> 11-20 -> 12-03 episode read **-0.732** (n=563, permutation p<0.001): the
+worst decile lost 21.10% then gained 15.63%, ending -8.77%; the best decile gained 7.27%
+then lost 1.17%.
+
+Buying the worst decile is worth **-0.32 pp per window** unconditionally across all 210
+windows, and +3.93 pp only after a <= -4% first window -- eight overlapping windows, i.e.
+roughly four independent episodes. Not a tradeable rule; a regime indicator at best.
+
+`autocorr_regime.py` reproduces it (`--codes`, `--window`, `--json`; needs a codes file,
+bundled `universe_sample.txt` is a 59-name sample). Raw per-window output:
+`results/autocorr-2026-12-03.json`. Note: bursting ~600 requests at the free Tencent
+endpoint trips their WAF and it answers HTTP 501 for a while afterwards -- cache the
+snapshot before analysing.
