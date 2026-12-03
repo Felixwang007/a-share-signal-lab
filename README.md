@@ -343,8 +343,12 @@ Buying the worst decile is worth **-0.32 pp per window** unconditionally across 
 windows, and +3.93 pp only after a <= -4% first window -- eight overlapping windows, i.e.
 roughly four independent episodes. Not a tradeable rule; a regime indicator at best.
 
-`autocorr_regime.py` reproduces it (`--codes`, `--window`, `--json`; needs a codes file,
-bundled `universe_sample.txt` is a 59-name sample). Raw per-window output:
+`autocorr_regime.py` reproduces it. Two modes: `--codes universe_sample.txt` (bundled 59-name
+sample, live fetch) or `--cache hist.json` (offline snapshot, shape
+`{"history": {code: [{date, close}, ...]}}`) — the offline mode reproduces this study exactly
+and is the one to use when the endpoint is throttling you. Other flags: `--window`, `--json`.
+Run on the full 587-name snapshot it gives -0.017 for the mean across 210 windows, -0.31 pp/window
+unconditionally, +4.20 pp after a <=-4% first window. Raw per-window output:
 `results/autocorr-2026-12-03.json`. Note: bursting ~600 requests at the free Tencent
 endpoint trips their WAF and it answers HTTP 501 for a while afterwards -- cache the
 snapshot before analysing.

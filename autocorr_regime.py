@@ -88,21 +88,28 @@ def main():
                                                    'universe_sample.txt'))
     ap.add_argument('--window', type=int, default=6)
     ap.add_argument('--min-names', type=int, default=40)
+    ap.add_argument('--cache', help='offline JSON snapshot {"history": {code: [{date,close},...]}} '
+                                    '— use this when the endpoint is rate-limiting you')
     ap.add_argument('--json')
     args = ap.parse_args()
 
-    if not os.path.exists(args.codes):
-        print(f'no codes file: {args.codes}', file=sys.stderr)
-        return 2
-    codes = [ln.strip() for ln in open(args.codes) if ln.strip() and not ln.startswith('#')]
-    print(f'universe {len(codes)} names, window {args.window} sessions', flush=True)
-
     series = {}
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        for code, m in ex.map(fetch, codes):
-            if m and len(m) >= 3 * args.window + 20:
-                series[code] = m
-    print(f'fetched {len(series)}/{len(codes)}', flush=True)
+    if args.cache:
+        raw = json.load(open(args.cache, encoding='utf-8'))['history']
+        for code, bars in raw.items():
+            series[code] = {b['date']: float(b['close']) for b in bars}
+        print(f'loaded {len(series)} names from {args.cache}', flush=True)
+    else:
+        if not os.path.exists(args.codes):
+            print(f'no codes file: {args.codes}', file=sys.stderr)
+            return 2
+        codes = [ln.strip() for ln in open(args.codes) if ln.strip() and not ln.startswith('#')]
+        print(f'universe {len(codes)} names, window {args.window} sessions', flush=True)
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            for code, m in ex.map(fetch, codes):
+                if m and len(m) >= 3 * args.window + 20:
+                    series[code] = m
+        print(f'fetched {len(series)}/{len(codes)}', flush=True)
     if len(series) < args.min_names:
         print('not enough names with history — nothing to measure (exit 3)', file=sys.stderr)
         return 3
