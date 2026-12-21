@@ -1,0 +1,595 @@
+{
+ "source": "hist_1221.json",
+ "fetched_at": "2026-12-21 12:01:42",
+ "last_session": "2026-12-18",
+ "lot": 100,
+ "has_intraday_bar": 585,
+ "skipped": {
+  "short": 0,
+  "stale": 2
+ },
+ "n_scored": 585,
+ "lot_cost": {
+  "min": 98.0,
+  "p10": 412.0,
+  "p25": 688.0,
+  "median": 1327.0,
+  "p75": 2767.0,
+  "p90": 4907.0,
+  "max": 151644.0,
+  "le_1000": 223,
+  "le_5000": 530,
+  "le_10000": 562,
+  "gt_10000": 23
+ },
+ "friction_by_ticket": [
+  {
+   "ticket": 500,
+   "fee": 10.26,
+   "fee_pct": 2.052,
+   "keeps_of_10pct_move": 7.948
+  },
+  {
+   "ticket": 1000,
+   "fee": 10.52,
+   "fee_pct": 1.052,
+   "keeps_of_10pct_move": 8.948
+  },
+  {
+   "ticket": 2000,
+   "fee": 11.04,
+   "fee_pct": 0.552,
+   "keeps_of_10pct_move": 9.448
+  },
+  {
+   "ticket": 3000,
+   "fee": 11.56,
+   "fee_pct": 0.385,
+   "keeps_of_10pct_move": 9.615
+  },
+  {
+   "ticket": 5000,
+   "fee": 12.6,
+   "fee_pct": 0.252,
+   "keeps_of_10pct_move": 9.748
+  },
+  {
+   "ticket": 10000,
+   "fee": 15.2,
+   "fee_pct": 0.152,
+   "keeps_of_10pct_move": 9.848
+  },
+  {
+   "ticket": 20000,
+   "fee": 20.4,
+   "fee_pct": 0.102,
+   "keeps_of_10pct_move": 9.898
+  },
+  {
+   "ticket": 50000,
+   "fee": 51.0,
+   "fee_pct": 0.102,
+   "keeps_of_10pct_move": 9.898
+  },
+  {
+   "ticket": 100000,
+   "fee": 102.0,
+   "fee_pct": 0.102,
+   "keeps_of_10pct_move": 9.898
+  }
+ ],
+ "floor_lot_for_0p5pct": 2232.1,
+ "floor_price_for_0p5pct": 22.32,
+ "universe_above_floor": 191,
+ "top20_rows": [
+  {
+   "code": "600726",
+   "name": "华电能源",
+   "close": 4.4,
+   "lot": 440.0,
+   "total": 19,
+   "t": 14,
+   "i": 3,
+   "f": 2,
+   "price_term": 2,
+   "fee_pct": 2.32
+  },
+  {
+   "code": "601969",
+   "name": "海南矿业",
+   "close": 7.28,
+   "lot": 728.0,
+   "total": 19,
+   "t": 14,
+   "i": 2,
+   "f": 3,
+   "price_term": 2,
+   "fee_pct": 1.43
+  },
+  {
+   "code": "002258",
+   "name": "利尔化学",
+   "close": 13.52,
+   "lot": 1352.0,
+   "total": 17,
+   "t": 12,
+   "i": 3,
+   "f": 2,
+   "price_term": 1,
+   "fee_pct": 0.79
+  },
+  {
+   "code": "600023",
+   "name": "浙能电力",
+   "close": 5.45,
+   "lot": 545.0,
+   "total": 16,
+   "t": 13,
+   "i": 0,
+   "f": 3,
+   "price_term": 2,
+   "fee_pct": 1.89
+  },
+  {
+   "code": "600098",
+   "name": "广州发展",
+   "close": 6.8,
+   "lot": 680.0,
+   "total": 16,
+   "t": 13,
+   "i": 0,
+   "f": 3,
+   "price_term": 2,
+   "fee_pct": 1.52
+  },
+  {
+   "code": "601827",
+   "name": "三峰环境",
+   "close": 7.89,
+   "lot": 789.0,
+   "total": 16,
+   "t": 13,
+   "i": 0,
+   "f": 3,
+   "price_term": 2,
+   "fee_pct": 1.32
+  },
+  {
+   "code": "601997",
+   "name": "贵阳银行",
+   "close": 5.87,
+   "lot": 587.0,
+   "total": 16,
+   "t": 13,
+   "i": 0,
+   "f": 3,
+   "price_term": 2,
+   "fee_pct": 1.76
+  },
+  {
+   "code": "603565",
+   "name": "中谷物流",
+   "close": 13.05,
+   "lot": 1305.0,
+   "total": 16,
+   "t": 14,
+   "i": 0,
+   "f": 2,
+   "price_term": 1,
+   "fee_pct": 0.82
+  },
+  {
+   "code": "603712",
+   "name": "七一二",
+   "close": 11.42,
+   "lot": 1142.0,
+   "total": 16,
+   "t": 13,
+   "i": 2,
+   "f": 1,
+   "price_term": 1,
+   "fee_pct": 0.93
+  },
+  {
+   "code": "600515",
+   "name": "海南机场",
+   "close": 2.41,
+   "lot": 241.0,
+   "total": 15,
+   "t": 9,
+   "i": 3,
+   "f": 3,
+   "price_term": 2,
+   "fee_pct": 4.2
+  },
+  {
+   "code": "600637",
+   "name": "东方明珠",
+   "close": 8.12,
+   "lot": 812.0,
+   "total": 15,
+   "t": 10,
+   "i": 2,
+   "f": 3,
+   "price_term": 2,
+   "fee_pct": 1.28
+  },
+  {
+   "code": "601018",
+   "name": "宁波港",
+   "close": 3.72,
+   "lot": 372.0,
+   "total": 15,
+   "t": 12,
+   "i": 0,
+   "f": 3,
+   "price_term": 2,
+   "fee_pct": 2.74
+  },
+  {
+   "code": "603505",
+   "name": "金石资源",
+   "close": 10.99,
+   "lot": 1099.0,
+   "total": 15,
+   "t": 12,
+   "i": 2,
+   "f": 1,
+   "price_term": 1,
+   "fee_pct": 0.96
+  },
+  {
+   "code": "600029",
+   "name": "南方航空",
+   "close": 5.13,
+   "lot": 513.0,
+   "total": 14,
+   "t": 9,
+   "i": 2,
+   "f": 3,
+   "price_term": 2,
+   "fee_pct": 2.0
+  },
+  {
+   "code": "600208",
+   "name": "衢州发展",
+   "close": 2.25,
+   "lot": 225.0,
+   "total": 14,
+   "t": 11,
+   "i": 0,
+   "f": 3,
+   "price_term": 2,
+   "fee_pct": 4.5
+  },
+  {
+   "code": "600329",
+   "name": "达仁堂",
+   "close": 38.39,
+   "lot": 3839.0,
+   "total": 14,
+   "t": 13,
+   "i": 0,
+   "f": 1,
+   "price_term": 1,
+   "fee_pct": 0.31
+  },
+  {
+   "code": "600428",
+   "name": "中远海特",
+   "close": 12.57,
+   "lot": 1257.0,
+   "total": 14,
+   "t": 8,
+   "i": 5,
+   "f": 1,
+   "price_term": 1,
+   "fee_pct": 0.85
+  },
+  {
+   "code": "600877",
+   "name": "电科芯片",
+   "close": 14.16,
+   "lot": 1416.0,
+   "total": 14,
+   "t": 8,
+   "i": 5,
+   "f": 1,
+   "price_term": 1,
+   "fee_pct": 0.76
+  },
+  {
+   "code": "601000",
+   "name": "唐山港",
+   "close": 5.23,
+   "lot": 523.0,
+   "total": 14,
+   "t": 11,
+   "i": 0,
+   "f": 3,
+   "price_term": 2,
+   "fee_pct": 1.96
+  },
+  {
+   "code": "601107",
+   "name": "四川成渝",
+   "close": 6.83,
+   "lot": 683.0,
+   "total": 14,
+   "t": 10,
+   "i": 1,
+   "f": 3,
+   "price_term": 2,
+   "fee_pct": 1.52
+  }
+ ],
+ "top10_stats": {
+  "median_lot": 704.0,
+  "below_floor": 10,
+  "fee_ge_1pct": 7,
+  "above_10000": 0
+ },
+ "top20_stats": {
+  "median_lot": 705.5,
+  "below_floor": 19,
+  "fee_ge_1pct": 13,
+  "above_10000": 0
+ },
+ "top50_stats": {
+  "median_lot": 824.5,
+  "below_floor": 43,
+  "fee_ge_1pct": 28,
+  "above_10000": 1
+ },
+ "score": {
+  "mean": 6.674,
+  "sd": 3.534,
+  "price_term_dist": {
+   "0": 93,
+   "1": 277,
+   "2": 215
+  },
+  "mean_price_term": 1.209
+ },
+ "spearman": {
+  "price_vs_total": -0.2616,
+  "price_vs_techn": -0.0331,
+  "price_vs_intel": 0.06,
+  "price_vs_fund": -0.8122
+ },
+ "price_profile": [
+  {
+   "bucket": "0-5",
+   "n": 89,
+   "universe_share": 15.2,
+   "mean_total": 7.44,
+   "mean_t": 5.16,
+   "mean_i": -0.47,
+   "mean_f": 2.75,
+   "share_of_top50": 20.0
+  },
+  {
+   "bucket": "5-10",
+   "n": 134,
+   "universe_share": 22.9,
+   "mean_total": 7.89,
+   "mean_t": 5.57,
+   "mean_i": -0.32,
+   "mean_f": 2.64,
+   "share_of_top50": 34.0
+  },
+  {
+   "bucket": "10-20",
+   "n": 156,
+   "universe_share": 26.7,
+   "mean_total": 6.75,
+   "mean_t": 5.16,
+   "mean_i": -0.15,
+   "mean_f": 1.74,
+   "share_of_top50": 30.0
+  },
+  {
+   "bucket": "20-50",
+   "n": 151,
+   "universe_share": 25.8,
+   "mean_total": 5.44,
+   "mean_t": 4.75,
+   "mean_i": -0.23,
+   "mean_f": 0.91,
+   "share_of_top50": 10.0
+  },
+  {
+   "bucket": "50-100",
+   "n": 32,
+   "universe_share": 5.5,
+   "mean_total": 5.69,
+   "mean_t": 5.28,
+   "mean_i": -0.03,
+   "mean_f": 0.44,
+   "share_of_top50": 4.0
+  },
+  {
+   "bucket": ">100",
+   "n": 23,
+   "universe_share": 3.9,
+   "mean_total": 5.61,
+   "mean_t": 5.7,
+   "mean_i": -0.43,
+   "mean_f": 0.35,
+   "share_of_top50": 2.0
+  }
+ ],
+ "overlap_without_price_term_top10": {
+  "n": 9,
+  "pct": 90.0
+ },
+ "overlap_without_price_term_top20": {
+  "n": 17,
+  "pct": 85.0
+ },
+ "overlap_without_price_term_top50": {
+  "n": 44,
+  "pct": 88.0
+ },
+ "top20_without_price_term": [
+  {
+   "code": "600726",
+   "name": "华电能源",
+   "close": 4.4,
+   "lot": 440.0,
+   "total": 17
+  },
+  {
+   "code": "601969",
+   "name": "海南矿业",
+   "close": 7.28,
+   "lot": 728.0,
+   "total": 17
+  },
+  {
+   "code": "002258",
+   "name": "利尔化学",
+   "close": 13.52,
+   "lot": 1352.0,
+   "total": 16
+  },
+  {
+   "code": "603565",
+   "name": "中谷物流",
+   "close": 13.05,
+   "lot": 1305.0,
+   "total": 15
+  },
+  {
+   "code": "603712",
+   "name": "七一二",
+   "close": 11.42,
+   "lot": 1142.0,
+   "total": 15
+  },
+  {
+   "code": "600023",
+   "name": "浙能电力",
+   "close": 5.45,
+   "lot": 545.0,
+   "total": 14
+  },
+  {
+   "code": "600098",
+   "name": "广州发展",
+   "close": 6.8,
+   "lot": 680.0,
+   "total": 14
+  },
+  {
+   "code": "601827",
+   "name": "三峰环境",
+   "close": 7.89,
+   "lot": 789.0,
+   "total": 14
+  },
+  {
+   "code": "601997",
+   "name": "贵阳银行",
+   "close": 5.87,
+   "lot": 587.0,
+   "total": 14
+  },
+  {
+   "code": "603505",
+   "name": "金石资源",
+   "close": 10.99,
+   "lot": 1099.0,
+   "total": 14
+  },
+  {
+   "code": "600329",
+   "name": "达仁堂",
+   "close": 38.39,
+   "lot": 3839.0,
+   "total": 13
+  },
+  {
+   "code": "600428",
+   "name": "中远海特",
+   "close": 12.57,
+   "lot": 1257.0,
+   "total": 13
+  },
+  {
+   "code": "600515",
+   "name": "海南机场",
+   "close": 2.41,
+   "lot": 241.0,
+   "total": 13
+  },
+  {
+   "code": "600637",
+   "name": "东方明珠",
+   "close": 8.12,
+   "lot": 812.0,
+   "total": 13
+  },
+  {
+   "code": "600877",
+   "name": "电科芯片",
+   "close": 14.16,
+   "lot": 1416.0,
+   "total": 13
+  },
+  {
+   "code": "601018",
+   "name": "宁波港",
+   "close": 3.72,
+   "lot": 372.0,
+   "total": 13
+  },
+  {
+   "code": "601702",
+   "name": "华峰铝业",
+   "close": 11.2,
+   "lot": 1120.0,
+   "total": 13
+  },
+  {
+   "code": "603400",
+   "name": "華之傑",
+   "close": 41.73,
+   "lot": 4173.0,
+   "total": 13
+  },
+  {
+   "code": "002371",
+   "name": "北方华创",
+   "close": 556.58,
+   "lot": 55658.0,
+   "total": 12
+  },
+  {
+   "code": "600029",
+   "name": "南方航空",
+   "close": 5.13,
+   "lot": 513.0,
+   "total": 12
+  }
+ ],
+ "median_lot_original_top20": 705.5,
+ "median_lot_priceblind_top20": 955.5,
+ "quote_cache": {
+  "file_updated_field": "2026-12-18T15:30:13.019336",
+  "n_compared": 577,
+  "n_missing": 8,
+  "median_abs_diff_pct": 12.3,
+  "p90_abs_diff_pct": 43.0,
+  "max_abs_diff_pct": 321.8,
+  "gt_20pct": 176,
+  "crossed_10_bracket": 24,
+  "crossed_30_bracket": 36
+ },
+ "intraday_effect": {
+  "n": 585,
+  "scores_changed": 532,
+  "scores_changed_pct": 90.9,
+  "top20_overlap": 2
+ }
+}
