@@ -1,0 +1,77 @@
+{
+ "generated": "2026-12-25 01:49:11",
+ "source": "hist_1112.json",
+ "bars": 180,
+ "eval_dates": 107,
+ "date_range": [
+  "2026-06-01",
+  "2026-11-05"
+ ],
+ "horizon_days": 5,
+ "results": {
+  "technical": {
+   "overlap_all": {
+    "n": 70,
+    "mean_ic": -0.048,
+    "sd": 0.1471,
+    "t": -2.73,
+    "hit": 27.1
+   },
+   "non_overlap": {
+    "n": 14,
+    "mean_ic": -0.0546,
+    "sd": 0.1856,
+    "t": -1.1,
+    "hit": 28.6
+   }
+  },
+  "intel": {
+   "overlap_all": {
+    "n": 70,
+    "mean_ic": -0.0552,
+    "sd": 0.1398,
+    "t": -3.31,
+    "hit": 32.9
+   },
+   "non_overlap": {
+    "n": 14,
+    "mean_ic": -0.0567,
+    "sd": 0.1657,
+    "t": -1.28,
+    "hit": 28.6
+   }
+  },
+  "fundamental_pit": {
+   "overlap_all": {
+    "n": 70,
+    "mean_ic": 0.0674,
+    "sd": 0.2273,
+    "t": 2.48,
+    "hit": 65.7
+   },
+   "non_overlap": {
+    "n": 14,
+    "mean_ic": 0.0748,
+    "sd": 0.244,
+    "t": 1.15,
+    "hit": 57.1
+   }
+  },
+  "composite_pit": {
+   "overlap_all": {
+    "n": 70,
+    "mean_ic": -0.0391,
+    "sd": 0.1577,
+    "t": -2.07,
+    "hit": 32.9
+   },
+   "non_overlap": {
+    "n": 14,
+    "mean_ic": -0.0436,
+    "sd": 0.2064,
+    "t": -0.79,
+    "hit": 35.7
+   }
+  }
+ }
+}
