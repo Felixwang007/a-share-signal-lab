@@ -352,3 +352,47 @@ unconditionally, +4.20 pp after a <=-4% first window. Raw per-window output:
 `results/autocorr-2026-12-03.json`. Note: bursting ~600 requests at the free Tencent
 endpoint trips their WAF and it answers HTTP 501 for a while afterwards -- cache the
 snapshot before analysing.
+
+## Does the "fundamental" pillar read a financial statement? (2026-12-25)
+
+`pillar_score_v2.py` ships three pillars: technical, intel, and one labelled
+"fundamentals (ROE/PE/PB)". The third one never opens a statement. Its entire input is
+the price tag (`<10 -> +2`, `<30 -> +1`) plus the 10-day coefficient of variation of the
+close (`1%..4% -> +1`). Re-derived from those two inputs on 587 names: **587/587 exact
+match**; 26.1% of the universe gets the maximum score.
+
+Joined with a PE/PB snapshot (5,223 A-shares, 584 of the 587 matched):
+
+| price tier | n | median PE | median PB | PE<=0 | below book | median mkt cap |
+|---|---|---|---|---|---|---|
+| < CNY 10 (+2) | 224 | 14.5 | 1.01 | 13.4% | 49.6% | CNY 24.8bn |
+| 10-30 (+1) | 236 | 19.3 | 1.89 | 6.4% | 12.0% | CNY 26.9bn |
+| >= 30 (+0) | 127 | 22.9 | 3.39 | 4.8% | 2.4% | CNY 38.6bn |
+
+Rank correlation: score vs PB **-0.525**, vs PE -0.140. It is a book-value detector, and
+13.4% of its top-scoring tier is loss-making. Three names in the current top 20 collect
+"fundamental" points with negative earnings (PE -57.8, -23.9, -368).
+
+Replace it with a PE/PB-only grade and re-rank: top-20 overlap **13/20** (the three
+loss-makers leave; two profitable-but-expensive names leave too). But that repair is a
+hypothesis, not an upgrade - one day of PE/PB cannot be backtested.
+
+And the t-stats from the 11-12 audit: 70 evaluation dates at a 5-day horizon are about 14
+independent observations (date t+1 shares 4 of its 5 forward days with date t). Dividing
+by sqrt(5):
+
+| pillar | mean IC (70 overlapping) | naive t | mean IC (14 non-overlapping) | independent t |
+|---|---|---|---|---|
+| technical | -0.0480 | -2.73 | -0.0546 | -1.10 |
+| intel | -0.0552 | -3.31 | -0.0567 | -1.28 |
+| "fundamental" (PIT) | +0.0674 | +2.48 | +0.0748 | +1.15 |
+| composite | -0.0391 | -2.07 | -0.0436 | -0.79 |
+
+Point estimates hold; every t-stat collapses. A fresh 15-month window shows the same
+pattern for the mislabeled pillar: 305 overlapping windows +0.0411 (t=3.77) -> 61
+independent windows +0.0376 (t=1.53); price tier alone 1.27, volatility point alone 1.46.
+
+Reproduce: `overlap_fix_1225.py HIST.json`, `audit_fund_pillar_1225.py HIST.json SNAP.json`,
+`fwd_ic_1225.py HIST.json`. Numbers:
+`results/overlap_fix_2026-12-25.json`, `results/fund_pillar_audit_2026-12-25.json`,
+`results/fwd_ic_2026-12-25.json`.
